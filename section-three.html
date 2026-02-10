@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobranie - Natijalar</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Umumiy sozlamalar */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: #f4f4f6;
+        min-height: 100vh;
+        color: #3e4a5e;
+        overflow-x: hidden;
+      }
+
+      /* Asosiy konteyner - TO'LIQ EKRAN */
+      .container {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        height: 100vh;
+        background-color: #f4f4f6;
+      }
+
+      /* --- CHAP TOMON (Matn va Forma) - TO'LIQ BALANDLIK --- */
+      .left-panel {
+        width: 45%;
+        padding: 60px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      /* Logo */
+      .logo h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(24px, 3.5vw, 32px);
+        letter-spacing: 2px;
+        color: #3e4a5e;
+        text-transform: uppercase;
+        font-weight: 400;
+      }
+
+      .logo span {
+        font-size: clamp(18px, 1.2vw, 10px);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #888;
+        display: block;
+        margin-top: 5px;
+      }
+
+      /* O'rta kontent bloki */
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .headline {
+        font-size: clamp(24px, 3.5vw, 32px);
+        font-weight: 400;
+        color: #a68a6d;
+        text-transform: uppercase;
+        line-height: 1.4;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+      }
+
+      .subtext {
+        font-size: clamp(13px, 1.8vw, 15px);
+        color: #556;
+        line-height: 1.6;
+        margin-bottom: 40px;
+        font-weight: 400;
+      }
+
+      /* Messenger tanlash qismi */
+      .messengers-group {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .messenger-option {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-size: clamp(13px, 1.8vw, 15px);
+        color: #546e7a;
+        position: relative;
+        user-select: none;
+        transition: all 0.3s;
+      }
+
+      /* Inputni yashirish */
+      .messenger-option input {
+        display: none;
+      }
+
+      /* Kvadrat knopka (Radio style) */
+      .custom-box {
+        height: 28px;
+        width: 28px;
+        border: 1px solid #a68a6d;
+        border-radius: 4px;
+        margin-right: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        flex-shrink: 0;
+      }
+
+      /* Hover effekt */
+      .messenger-option:hover .custom-box {
+        border-color: #8c7358;
+      }
+
+      /* Tanlangan holat (Checked) */
+      .messenger-option input:checked ~ .custom-box {
+        background-color: #a68a6d;
+        border-color: #a68a6d;
+      }
+
+      /* Tichka belgisi */
+      .custom-box::after {
+        content: "";
+        width: 6px;
+        height: 12px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        display: none;
+        margin-top: -2px;
+      }
+
+      .messenger-option input:checked ~ .custom-box::after {
+        display: block;
+      }
+
+      /* Tugma (Button) */
+      .btn-submit {
+        background-color: #a68a6d;
+        color: white;
+        border: none;
+        height: 50px;
+        border-radius: 25px;
+        font-size: clamp(12px, 1.8vw, 14px);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        max-width: 300px;
+        transition: all 0.3s;
+        font-weight: 500;
+        padding: 0 40px;
+      }
+
+      .btn-submit:hover {
+        background-color: #8c7358;
+        transform: translateY(-2px);
+      }
+
+      .btn-submit:active {
+        transform: translateY(0);
+      }
+
+      /* Desktop tugma */
+      .btn-submit-desktop {
+        display: inline-flex;
+      }
+
+      /* Mobil tugma wrapper (Desktop da yashirin) */
+      .button-wrapper {
+        display: none;
+      }
+
+      /* Bottom spacer */
+      .bottom-spacer {
+        height: 20px;
+      }
+
+      /* --- O'NG TOMON (Rasm) - TO'LIQ BALANDLIK --- */
+      .right-panel {
+        width: 55%;
+        height: 100vh;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      /* TABLET VERSIYA (768px - 1024px) */
+      @media (max-width: 1024px) and (min-width: 769px) {
+        .left-panel {
+          width: 50%;
+          padding: 40px 50px;
+        }
+
+        .right-panel {
+          width: 50%;
+        }
+
+        .headline {
+          margin-bottom: 20px;
+        }
+
+        .subtext {
+          margin-bottom: 35px;
+        }
+
+        .messengers-group {
+          gap: 25px;
+          margin-bottom: 40px;
+        }
+      }
+
+      /* MOBIL ADAPTATSIYA (768px dan kichik) */
+      @media (max-width: 768px) {
+        body {
+          overflow-y: auto;
+        }
+
+        .container {
+          flex-direction: column;
+          height: auto;
+          min-height: 100vh;
+        }
+
+        .left-panel {
+          width: 100%;
+          padding: 30px 20px 20px 20px;
+          min-height: auto;
+          justify-content: flex-start;
+          order: 1;
+        }
+
+        .logo {
+          margin-bottom: 30px;
+        }
+
+        .logo h1 {
+          font-size: 28px;
+        }
+
+       
+        .content-wrapper {
+          flex: 1;
+        }
+
+        .headline {
+          font-size: 24px;
+          margin-bottom: 20px;
+          line-height: 1.3;
+        }
+
+        .subtext {
+          font-size: 14px;
+          line-height: 1.5;
+          margin-bottom: 30px;
+        }
+
+        .messengers-group {
+          flex-direction: column;
+          gap: 15px;
+          margin-bottom: 30px;
+        }
+
+        .messenger-option {
+          padding: 15px;
+          background-color: #fff;
+          border-radius: 10px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+          transition: all 0.3s;
+        }
+
+        .messenger-option:active {
+          transform: scale(0.98);
+        }
+
+        .custom-box {
+          width: 24px;
+          height: 24px;
+        }
+
+        .btn-submit {
+          width: 100%;
+          max-width: 100%;
+          justify-content: center;
+          height: 45px;
+          font-size: 13px;
+        }
+
+        .btn-submit-desktop {
+          display: none !important;
+        }
+
+        .button-wrapper {
+          display: block;
+          width: 100%;
+          padding: 20px 20px 30px 20px;
+          order: 3;
+        }
+
+        .bottom-spacer {
+          display: none;
+        }
+
+        .right-panel {
+          width: 100%;
+          height: 50vh;
+          min-height: 300px;
+          max-height: 400px;
+          order: 2;
+          border-radius: 0;
+        }
+      }
+
+      /* KICHIK MOBIL (480px dan kichik) */
+      @media (max-width: 480px) {
+        .left-panel {
+          padding: 25px 15px 20px 15px;
+        }
+
+        .logo h1 {
+          font-size: 24px;
+        }
+
+       
+
+        .logo {
+          margin-bottom: 25px;
+        }
+
+        .headline {
+          font-size: 20px;
+          margin-bottom: 18px;
+        }
+
+        .subtext {
+          font-size: 13px;
+          margin-bottom: 25px;
+        }
+
+        .messengers-group {
+          gap: 12px;
+          margin-bottom: 25px;
+        }
+
+        .messenger-option {
+          padding: 12px;
+          font-size: 14px;
+        }
+
+        .custom-box {
+          width: 22px;
+          height: 22px;
+          margin-right: 12px;
+        }
+
+        .btn-submit {
+          height: 40px;
+          font-size: 12px;
+          padding: 0 25px;
+        }
+
+        .button-wrapper {
+          padding: 15px 15px 25px 15px;
+        }
+
+        .right-panel {
+          height: 40vh;
+          min-height: 250px;
+          max-height: 350px;
+        }
+      }
+
+      /* KATTA EKRANLAR (1400px dan katta) */
+      @media (min-width: 1400px) {
+        .left-panel {
+          padding: 80px 100px;
+        }
+
+        .headline {
+          font-size: 36px;
+          margin-bottom: 30px;
+        }
+
+        .subtext {
+          font-size: 16px;
+          margin-bottom: 45px;
+        }
+
+        .messengers-group {
+          gap: 35px;
+          margin-bottom: 55px;
+        }
+
+        .messenger-option {
+          font-size: 16px;
+        }
+
+        .custom-box {
+          width: 30px;
+          height: 30px;
+        }
+
+        .btn-submit {
+          height: 55px;
+          font-size: 14px;
+          padding: 0 45px;
+        }
+      }
+
+      /* LANDSCAPE MOBIL */
+      @media (max-height: 500px) and (orientation: landscape) and (max-width: 900px) {
+        .container {
+          flex-direction: row;
+          height: 100vh;
+        }
+
+        .left-panel {
+          width: 50%;
+          padding: 20px;
+          min-height: 100vh;
+        }
+
+        .logo {
+          margin-bottom: 15px;
+        }
+
+        .logo h1 {
+          font-size: 22px;
+        }
+
+        .content-wrapper {
+          justify-content: center;
+        }
+
+        .headline {
+          font-size: 20px;
+          margin-bottom: 15px;
+        }
+
+        .subtext {
+          font-size: 13px;
+          margin-bottom: 20px;
+        }
+
+        .messengers-group {
+          flex-direction: row;
+          gap: 15px;
+          margin-bottom: 20px;
+        }
+
+        .messenger-option {
+          padding: 10px 15px;
+          font-size: 12px;
+        }
+
+        .btn-submit {
+          height: 40px;
+          font-size: 11px;
+          padding: 0 25px;
+        }
+
+        .btn-submit-desktop {
+          display: inline-flex !important;
+          width: auto;
+        }
+
+        .button-wrapper {
+          display: none;
+        }
+
+        .right-panel {
+          width: 50%;
+          height: 100vh;
+          border-radius: 0;
+          order: 0;
+        }
+
+        .bottom-spacer {
+          display: block;
+          height: 10px;
+        }
+      }
+
+      /* TASHAKKURNOMA (Thank You Message) */
+      .thank-you-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .thank-you-overlay.show {
+        display: flex;
+        opacity: 1;
+      }
+
+      .thank-you-card {
+        background: white;
+        padding: 50px 60px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        transform: scale(0.8);
+        transition: transform 0.3s ease;
+      }
+
+      .thank-you-overlay.show .thank-you-card {
+        transform: scale(1);
+      }
+
+      .thank-you-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 25px;
+        background-color: #a68a6d;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: checkmark-pop 0.5s ease 0.3s backwards;
+      }
+
+      @keyframes checkmark-pop {
+        0% {
+          transform: scale(0);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .thank-you-icon svg {
+        width: 40px;
+        height: 40px;
+        stroke: white;
+        stroke-width: 3;
+      }
+
+      .thank-you-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        color: #3e4a5e;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .thank-you-message {
+        font-size: 16px;
+        color: #556;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .btn-close {
+        background-color: #a68a6d;
+        color: white;
+        border: none;
+        padding: 14px 40px;
+        border-radius: 25px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .btn-close:hover {
+        background-color: #8c7358;
+        transform: translateY(-2px);
+      }
+
+      /* Mobil adaptatsiya */
+      @media (max-width: 768px) {
+        .thank-you-card {
+          padding: 40px 30px;
+          width: 85%;
+        }
+
+        .thank-you-icon {
+          width: 70px;
+          height: 70px;
+          margin-bottom: 20px;
+        }
+
+        .thank-you-icon svg {
+          width: 35px;
+          height: 35px;
+        }
+
+        .thank-you-title {
+          font-size: 28px;
+          margin-bottom: 12px;
+        }
+
+        .thank-you-message {
+          font-size: 14px;
+          margin-bottom: 25px;
+        }
+
+        .btn-close {
+          padding: 12px 35px;
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .thank-you-card {
+          padding: 35px 25px;
+        }
+
+        .thank-you-icon {
+          width: 60px;
+          height: 60px;
+        }
+
+        .thank-you-icon svg {
+          width: 30px;
+          height: 30px;
+        }
+
+        .thank-you-title {
+          font-size: 24px;
+        }
+
+        .thank-you-message {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="left-panel">
+        <div class="logo">
+           <img src="images/Group.png" alt="loggo">
+          <span>дом-резиденция</span>
+        </div>
+
+        <div class="content-wrapper">
+          <h2 class="headline">
+            По вашим параметрам <br />
+            найдено 5 квартир
+          </h2>
+
+          <p class="subtext">
+            Выберите удобный для вас мессенджер,<br />
+            и мы отправим вам подборку
+          </p>
+
+          <form class="messengers-group">
+            <label class="messenger-option">
+              <input type="radio" name="messenger" value="whatsapp" />
+              <span class="custom-box"></span>
+              WhatsApp
+            </label>
+
+            <label class="messenger-option">
+              <input type="radio" name="messenger" value="telegram" checked />
+              <span class="custom-box"></span>
+              Telegram
+            </label>
+
+            <label class="messenger-option">
+              <input type="radio" name="messenger" value="max" />
+              <span class="custom-box"></span>
+              Max
+            </label>
+          </form>
+
+          <button class="btn-submit btn-submit-desktop" type="button">
+            Получить подборку
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="bottom-spacer"></div>
+      </div>
+
+      <img
+        src="images/last.png"
+        alt="Sobranie Building"
+        class="right-panel"
+      />
+
+      <!-- Mobil tugma (faqat mobilda ko'rinadi) -->
+      <div class="button-wrapper">
+        <button class="btn-submit" type="button">
+          Получить подборку
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- TASHAKKURNOMA (Thank You Overlay) -->
+    <div class="thank-you-overlay" id="thankYouOverlay">
+      <div class="thank-you-card">
+        <div class="thank-you-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+        </div>
+        <h2 class="thank-you-title">Спасибо!</h2>
+        <p class="thank-you-message">
+          Ваша заявка успешно отправлена.<br />
+          Мы свяжемся с вами в ближайшее время и отправим подборку квартир в выбранный мессенджер.
+        </p>
+        <button class="btn-close" onclick="closeThankYou()">Закрыть</button>
+      </div>
+    </div>
+
+    <script>
+      // Barcha tugmalarni olish
+      const submitButtons = document.querySelectorAll('.btn-submit');
+      const overlay = document.getElementById('thankYouOverlay');
+
+      // Har bir tugmaga event listener qo'shish
+      submitButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.preventDefault();
+          showThankYou();
+        });
+      });
+
+      // Tashakkurnomani ko'rsatish
+      function showThankYou() {
+        overlay.classList.add('show');
+        document.body.style.overflow = 'hidden'; // Scroll ni bloklash
+      }
+
+      // Tashakkurnomani yopish
+      function closeThankYou() {
+        overlay.classList.remove('show');
+        document.body.style.overflow = ''; // Scroll ni qayta yoqish
+      }
+
+      // Overlay background bosilganda yopish
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+          closeThankYou();
+        }
+      });
+
+      // ESC tugmasi bosilganda yopish
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay.classList.contains('show')) {
+          closeThankYou();
+        }
+      });
+    </script>
+  </body>
+</html>

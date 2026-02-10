@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobranie - Turar Joy Majmuasi</title>
+    <style>
+        /* FONTLARNI YUKLASH (Google Fonts) */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap');
+
+        /* UMUMIY SOZLAMALAR (Reset) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F4F4F6;
+            color: #334155;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ASOSIY KONTEYNER (2 ga bo'lish) */
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* CHAP TOMON (Matnlar) */
+        .left-content {
+            width: 50%;
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        /* O'NG TOMON (Rasm) - Desktop */
+        .right-image {
+            width: 50%;
+            position: relative;
+            background-color: #ddd;
+            background-image: url('images/index-right.png');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* MOBIL RASM (default yashirin) */
+        .mobile-image {
+            display: none;
+        }
+
+        /* LOGOTIP SOZLAMALARI */
+        .logo {
+            margin-bottom: 30px;
+        }
+        .logo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 4vw, 32px);
+            letter-spacing: 2px;
+            color: #3e4a5e;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+        .logo span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(16px, 1.2vw, 10px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 5px;
+            color: rgba(103, 114, 139, 1);
+        }
+
+        /* ASOSIY SARLAVHA */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 420;
+            font-size: clamp(22px, 3.5vw, 36px);
+            line-height: 1.3;
+            text-transform: uppercase;
+            color: rgba(80, 95, 115, 1);
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* REYTING BLOKI */
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .star-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #A68A6D;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A68A6D;
+            flex-shrink: 0;
+        }
+        .rating-text {
+            font-size: clamp(12px, 1.5vw, 13px);
+            color: rgba(80, 95, 115, 1);
+            font-weight: 420px;
+            line-height: 1.4;
+            max-width: 400px;
+        }
+
+        /* XUSUSIYATLAR (3 ta ikonka) */
+        .features {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding-right: 20px;
+        }
+        .feature-item {
+            flex: 1;
+        }
+        .feature-icon {
+            width: clamp(30px, 5vw, 40px);
+            height: clamp(30px, 5vw, 40px);
+            margin-bottom: 15px;
+            fill: #A68A6D;
+        }
+        .feature-item p {
+            font-size: clamp(12px, 1.8vw, 14px);
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* PASTKI MATN VA TUGMA */
+        .sub-text {
+            font-size: clamp(12px, 1.8vw, 14px);
+            color: #A68A6D;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .cta-button {
+            background-color: #A68A6D;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: clamp(14px, 2vw, 16px);
+            text-transform: uppercase;
+            border-radius: 30px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-weight: 500;
+            width: 100%;
+            max-width: 450px;
+            transition: background 0.3s, transform 0.2s;
+            margin-bottom: 30px;
+        }
+        .cta-button:hover {
+            background-color: #8c7358;
+            transform: translateY(-2px);
+        }
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* MOBIL TELEFON RAQAMI */
+        .mobile-phone-contact {
+            display: none;
+        }
+
+        /* LEGAL TEXT (ENG PASTKI) */
+        .legal-text {
+            font-size: clamp(14px, 1.2vw, 10px);
+            color: #999;
+            margin-top: auto;
+            line-height: 1.4;
+        }
+        .legal-text a {
+            color: #999;
+            text-decoration: underline;
+        }
+
+        /* TELEFON RAQAMI (O'NG TOMONDA) */
+        .phone-overlay {
+            position: absolute;
+            top: 40px;
+            right: 140px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #505F73;
+            font-size: clamp(24px, 2vw, 18px);
+            z-index: 10;
+        }
+        .phone-icon {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* TABLET VERSIYA (768px - 900px) */
+        @media (max-width: 900px) and (min-width: 769px) {
+            .left-content {
+                width: 55%;
+                padding: 30px 40px;
+            }
+            .right-image {
+                width: 45%;
+            }
+            h1 {
+                font-size: 28px;
+            }
+        }
+
+        /* MOBIL VERSIYA UCHUN ADAPTIVLIK */
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+                background-color: #F4F4F6;
+            }
+            
+            .container {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .left-content {
+                width: 100%;
+                padding: 30px 20px;
+            }
+            
+            /* Desktop rasmni yashirish */
+            .right-image {
+                display: none;
+            }
+            
+            /* Mobil rasmni ko'rsatish */
+            .mobile-image {
+                display: block;
+                width: 100%;
+                height: 50vh;
+                min-height: 300px;
+                max-height: 400px;
+                position: relative;
+                background-color: #ddd;
+                background-image: url('images/index-right.png');
+                background-size: cover;
+                background-position: center;
+                margin-bottom: 30px;
+            }
+            
+            /* Mobil telefon raqamini ko'rsatish */
+            .mobile-phone-contact {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 30px;
+                margin-bottom: 0;
+                padding: 15px 0;
+                border-top: 2px solid #9C6F28C6;
+            }
+            
+            .mobile-phone-contact img {
+                width: 38px;
+            }
+            
+            .mobile-phone-contact span {
+                font-size: 25px;
+                color: #505F73;
+                font-weight: 500;
+            }
+            
+            h1 { 
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+            
+            .logo {
+                margin-bottom: 20px;
+            }
+            
+            .rating-box {
+                margin-bottom: 30px;
+            }
+            
+            .features { 
+                flex-direction: column; 
+                gap: 25px;
+                margin-bottom: 30px;
+            }
+            
+            .feature-item {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .feature-icon {
+                margin-bottom: 0;
+            }
+            
+            .cta-button {
+                padding: 18px 30px;
+                max-width: 100%;
+            }
+            
+            .legal-text {
+                margin-bottom: 30px;
+            }
+            
+            .phone-overlay { 
+               display: none;
+            }
+        }
+
+        /* KICHIK MOBIL (480px dan kichik) */
+        @media (max-width: 480px) {
+            .left-content {
+                padding: 20px 15px;
+            }
+            
+            .mobile-image {
+                height: 40vh;
+                min-height: 250px;
+                margin-bottom: 25px;
+            }
+            
+            h1 {
+                font-size: 20px;
+                line-height: 1.2;
+                margin-bottom: 25px;
+            }
+            
+            .logo h2 {
+                font-size: 20px;
+            }
+            
+            .rating-box {
+                gap: 10px;
+            }
+            
+            .star-icon {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        /* KATTA EKRANLAR (1400px dan katta) */
+        @media (min-width: 1400px) {
+            .left-content {
+                padding: 60px 80px;
+            }
+            
+            .phone-overlay {
+                right: 30%;
+                top: 40px;
+            }
+        }
+
+        /* LANDSCAPE MOBIL */
+        @media (max-height: 500px) and (orientation: landscape) and (max-width: 768px) {
+            .mobile-image {
+                height: 80vh;
+                min-height: 200px;
+            }
+            
+            .left-content {
+                padding: 20px;
+            }
+            
+            h1 {
+                margin-bottom: 15px;
+            }
+            
+            .features,
+            .rating-box {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left-content">
+            
+            <div class="logo">
+                 <img src="images/Group.png" alt="logo" >
+                <span>ДОМ-РЕЗИДЕНЦИЯ</span>
+            </div>
+
+            <h1>ЭЛИТНЫЕ КВАРТИРЫ <br> В ИСТОРИЧЕСКОМ ЦЕНТРЕ <br> РОСТОВА-НА-ДОНУ</h1>
+
+            <!-- MOBIL RASM (faqat mobilda ko'rinadi) -->
+            <div class="mobile-image"></div>
+
+            <div class="rating-box">
+                <div class="star-icomn">
+                     <img src="images/round-star.png" alt="star-icon" style="width: 40px; height: 50px; ">
+                </div>
+                <div class="rating-text">
+                    Входит в топ-10 лучших элитных комплексов в России по версии рейтинга Единого ресурса застройщиков РФ
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                     <img src="images/future.png" alt="house-icon" style="width: 40px; height: 50px; ">
+                    <p>Монолитно-<br>кирпичный дом<br>Потолки от 3.3 м</p>
+                </div>
+                <div class="feature-item">
+                     <img src="images/future-one.png" alt="kv-con" style="width: 40px; height: 50px; ">
+                    <p>Квартиры от 47 м2<br>до 351 м2</p>
+                </div>
+                <div class="feature-item">
+                    <img src="images/future-two.png" alt="goverment-con" style="width: 40px; height: 50px; ">
+                    <p>Дом напротив<br>Правительства РО</p>
+                </div>
+            </div>
+
+            <p class="sub-text">
+                НАЙДИТЕ ТО, ЧТО НУЖНО ИМЕННО ВАМ, НА ВЫГОДНЫХ УСЛОВИЯХ — «УМНЫЙ» ПОДБОР УЧИТЫВАЕТ ВСЕ АКТУАЛЬНЫЕ АКЦИИ.
+            </p>
+
+             <a href="section-one.html" style="text-decoration: none;">
+                 <button class="cta-button">НАЧАТЬ ПОДБОР КВАРТИРЫ</button>
+             </a>
+
+            <div class="legal-text">
+                Отправляя свои данные через формы данного сайта, вы соглашаетесь с <a href="#">Политикой в отношении обработки персональных данных.</a>
+                <br><br>
+                Застройщик ООО «СЗ Альянс Инвест»<br>
+                ИНН 61652195068 проектная декларация на наш.дом.рф
+            </div>
+
+            <!-- MOBIL TELEFON RAQAMI (eng oxirida) -->
+            <div class="mobile-phone-contact">
+                <img src="images/phone-icon.png" alt="phone-icon">
+                <span>+7 863 204 12 02</span>
+            </div>
+
+        </div>
+
+        <!-- DESKTOP RASM (faqat desktopda ko'rinadi) -->
+        <div class="right-image">
+            <div class="phone-overlay">
+                <div class="phone-icwon">
+                    <img src="images/phone-icon.png" alt="phone-icon" style="width: 40px; height: 40px;">
+                </div>
+                <span style="margin-bottom: 4px;">+7 863 204 12 02</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
